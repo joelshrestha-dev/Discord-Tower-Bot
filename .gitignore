@@ -1,21 +1,27 @@
-# Secrets
+# Environment variables
 .env
 
-# Python
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
 __pycache__/
 *.pyc
-.venv/
+*.pyo
 
-# Databases
+# Database files
 *.db
 *.sqlite
 *.sqlite3
 
-# Game submissions
+# Uploaded game files
 data/
+uploads/
 
 # Logs
+logs/
 *.log
 
-# Editor settings
+# VS Code
 .vscode/
