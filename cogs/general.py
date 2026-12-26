@@ -1,4 +1,5 @@
 import discord
+
 from discord import app_commands
 from discord.ext import commands
 
@@ -20,6 +21,7 @@ class General(commands.Cog):
             f"🏓 Pong, {interaction.user.display_name}! \n 📡 Latency:  {latency}ms",
             ephemeral=True # can make a private version of each command maybe
         )
+
     @app_commands.command(
         name="info",
         description="Display information about the bot and server"
