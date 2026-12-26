@@ -2,7 +2,6 @@ import os
 import discord
 from dotenv import load_dotenv
 from discord.ext import commands
-from discord import app_commands
 
 # Load environment variables
 load_dotenv()
@@ -28,7 +27,18 @@ intents = discord.Intents.default()
 
 # Create bot class
 class TowerBot(commands.Bot):
+
     async def setup_hook(self):
+
+        # Load extensions
+        await self.load_extension("cogs.general")
+
+        print("Loaded general commands")
+
+        # Copy commands to development server
+        self.tree.copy_global_to(guild=GUILD)
+
+        # Synchronise commands with Discord
         synced = await self.tree.sync(guild=GUILD)
 
         print(f"Synced {len(synced)} slash command(s)")
@@ -44,21 +54,6 @@ async def on_ready():
     print(f"Logged in as {bot.user}")
     print(f"Bot ID: {bot.user.id}")
     print(f"Connected to {len(bot.guilds)} server(s)")
-
-# basic ping command to check if the bot is up and responsive
-@bot.tree.command(
-    name="ping",
-    description="Check the bot's connection latency",
-    guild=GUILD
-)
-async def ping(interaction: discord.Interaction):
-
-    latency = round(bot.latency * 1000)
-
-    await interaction.response.send_message(
-        f"🏓 Pong, {interaction.user.display_name}! \n 📡 Latency:  {latency}ms",
-        ephemeral=True
-    )
 
 # Start bot
 bot.run(TOKEN)
