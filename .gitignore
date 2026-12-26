@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Game submissions
+data/
+
+# Logs
+*.log
+
+# Editor settings
+.vscode/
